@@ -25,14 +25,14 @@ void SortLeaderboard() {
 	char tempName[50];
 	
 	for(int i = 0; i < playerCount - 1; i++) {
-		for (int j = 0; j < playerCount -1 -1; j++) {
-			if (playerScorers[j] < playerScores[j + 1]) {
+		for (int j = 0; j < playerCount - i - 1; j++) {
+			if (playerScores[j] < playerScores[j + 1]) {
 				tempScore = playerScores[j];
 				playerScores[j] = playerScores[j + 1];
 				playerScores[j + 1] = tempScore;
 				
 				strcpy(tempName, playerNames[j]);
-				strcpy(playerName[j], playerNames[j + 1]);
+				strcpy(playerNames[j], playerNames[j + 1]);
 				strcpy(playerNames[j + 1], tempName);
 			}
 		}
@@ -56,13 +56,13 @@ void Leaderboard() {
 		for (int i = 0; i < playerCount; i++) {
 			
 			if (i == 0)
-			printf("%=10s ", "1st");
+			printf("%-10s ", "1st");
 			else if (i == 1)
-			printf("%=10s ", "2nd");
+			printf("%-10s ", "2nd");
 			else if (i == 2)
 			printf("%=10s ", "3rd");
 			else
-			printf("%=10d ", i + 1);
+			printf("%-10d ", i + 1);
 			
 			printf("%-15s %-10d\n",
 			playerNames[i],
